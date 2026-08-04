@@ -11,6 +11,17 @@ Use this skill to operate the `md2wechat` CLI. Keep the skill focused on executi
 
 Choose the command family before taking any publish or generation action:
 
+### Codex local mode (this fork's default)
+
+When the host is local Codex, format the article in the host Agent itself. Do not call the remote `md2wechat.cn` conversion API and do not require `MD2WECHAT_API_KEY`.
+
+1. Read the source Markdown and the optional Brand Profile; keep the source read-only.
+2. Produce final WeChat-compatible HTML with inline styles, mobile-safe tables, and no external stylesheet or script. Use a temporary HTML file for the artifact.
+3. Use `md2wechat doctor --json` and `md2wechat inspect <article.md> --mode ai --draft --cover <cover> --json` to check local readiness.
+4. For an explicitly requested draft, upload local images with `md2wechat upload_image` and create the draft with `md2wechat create_draft <draft.json>`. This direct WeChat path needs only `WECHAT_APPID` and `WECHAT_SECRET`; do not use a named account or `WECHAT_PROXY_URL` unless the user explicitly configures one.
+
+Use the CLI's API conversion path only when the user explicitly asks for the remote renderer or accepts the API dependency. The upstream `convert` and `preview` commands remain available for compatibility, but are not the default Codex route in this fork.
+
 - Standard article HTML, article preview, metadata inspection, or WeChat article draft: use `inspect`, `preview`, and `convert`.
 - Image-first post, image note, image-text note, `newspic`, or multi-image post: use `create_image_post`, not `convert --draft`.
 - Article cover or article infographic: prefer `generate_cover` or `generate_infographic` over raw `generate_image` when a bundled preset fits.

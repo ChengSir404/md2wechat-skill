@@ -30,6 +30,19 @@
 
 ---
 
+## Codex 本地模式（本 fork）
+
+如果你在本地 Codex 中使用本 fork，公众号文章由 Codex 直接排版为最终 HTML，不依赖 `md2wechat.cn` 转换 API，也不需要 `MD2WECHAT_API_KEY`。生成 HTML 后，使用直连微信公众号凭证上传图片并创建草稿：
+
+```bash
+md2wechat doctor --json
+md2wechat inspect article.md --mode ai --draft --cover cover.jpg --json
+md2wechat upload_image cover.jpg --json
+md2wechat create_draft draft.json --json
+```
+
+完整流程见 [`docs/CODEX-LOCAL.md`](docs/CODEX-LOCAL.md)。上游 API 转换功能仍保留，但不作为本地 Codex 的默认路径。
+
 ## 这个项目解决什么问题
 
 md2wechat 把公众号发布流程拆成一组可验证的 CLI 命令：
